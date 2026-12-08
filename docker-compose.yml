@@ -1,0 +1,19 @@
+services:
+  secure-inquiry:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      AUDIT_ENCRYPTION_KEY: "${AUDIT_ENCRYPTION_KEY:?set AUDIT_ENCRYPTION_KEY}"
+      AUDIT_LOG_PATH: /data/audit.json
+    volumes:
+      - audit-data:/data
+    deploy:
+      replicas: 1
+
+volumes:
+  audit-data:
