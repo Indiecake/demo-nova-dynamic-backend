@@ -14,3 +14,4 @@ The human asked to set the secure-inquiry requirements from AGENTS.md, confirmed
 6. Added `app/main.py` with `create_app`, `GET /health`, and `POST /secure-inquiry`. The breaker, audit log, and sleeper are stored on `app.state`.
 7. Added the pytest suite and ran `python -m pytest` from the repo root: 29 passed, 0 failed, 0.61s. No application modules were changed by the test run. A fake clock and sleeper were used so the run did not wait 2 seconds or 10 seconds.
 8. Created `PROMPT_LOG.md`. This edit replaces that first contract summary with this action log, at the human's request.
+9. The human reported a problem reading the audit log. `docker compose exec ... cat /data/audit.json` from Git Bash was rewritten to `C:/Program Files/Git/data/audit.json`. The file inside the container was intact. `EXAMPLES.md` now prefixes that command with `MSYS_NO_PATHCONV=1`.
